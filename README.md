@@ -1,6 +1,6 @@
 <p align="center">
   <!-- Replace the src path below with your project logo (e.g., assets/logo.png or a URL) -->
-  <img src="assets/logo.png" alt="ESP32 Ultrasonic Radar Logo" width="160" />
+  <img src="logo.png" alt="ESP32 Ultrasonic Radar Logo" width="160" />
 </p>
 
 <h1 align="center">ESP32 Ultrasonic Radar</h1>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-see%20LICENSE-blue.svg" /></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" /></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-ESP32-red.svg" />
   <img alt="Framework" src="https://img.shields.io/badge/framework-Arduino-00979D.svg" />
   <img alt="Build" src="https://img.shields.io/badge/build-PlatformIO-orange.svg" />
