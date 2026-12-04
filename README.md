@@ -157,7 +157,7 @@ It is structured to support both **Wokwi simulation** (no physical hardware requ
    pio run
    ```
 
-6. Wait for the build to finish successfully and confirm that `.pio/build/esp32dev/firmware.bin` was generated.
+6. Wait for the build to finish successfully and confirm that `.pio/build/esp32dev/.bin` was generated.
 
 7. Open the VS Code Command Palette (`Ctrl+Shift+P` or `F1`), type **Wokwi: Start Simulator**, and press Enter.
 
@@ -197,13 +197,13 @@ You can flash a pre-built firmware binary downloaded from GitHub Releases direct
 
    > On Linux, make sure your user account has read/write permission on the device, for example by being in the `dialout` group on Debian, Ubuntu, and Zorin.
 
-5. Flash `firmware.bin` to the application partition offset (`0x10000` for standard ESP32 partition layouts; adjust the address if flashing a full merged image starting at `0x0`):
+5. Flash `esp32-ultrasonic-radar-v1.0.0.bin` to the application partition offset (`0x10000` for standard ESP32 partition layouts; adjust the address if flashing a full merged image starting at `0x0`):
 
    ```bash
-   esptool --port /dev/ttyUSB0 write_flash 0x10000 firmware.bin
+     esptool --port /dev/ttyUSB0 write_flash 0x10000 esp32-ultrasonic-radar-v1.0.0.bin
    ```
 
-   Replace `/dev/ttyUSB0` with your actual serial port, and `firmware.bin` with the path to the downloaded file if it is not in your current directory.
+   Replace `/dev/ttyUSB0` with your actual serial port, and `esp32-ultrasonic-radar-v1.0.0.bin` with the path to the downloaded file if it is not in your current directory.
 
 6. If uploading does not start automatically, hold down the **BOOT** button on the ESP32, run the flash command, and release **BOOT** once flashing begins.
 
