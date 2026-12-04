@@ -133,14 +133,14 @@ It is structured to support both **Wokwi simulation** (no physical hardware requ
 1. Clone or download this repository to your machine:
 
    ```bash
-   git clone <your-repository-url>
-   cd <your-repository-folder>
+   git clone https://github.com/Baggyunittechs/esp32-ultrasonic-radar.git
+   cd esp32-ultrasonic-radar
    ```
 
 2. Open the project folder in Visual Studio Code:
 
    ```bash
-   code .
+   code
    ```
 
 3. Install the **Wokwi for VS Code** extension and verify PlatformIO Core is installed and working in your terminal:
@@ -177,7 +177,7 @@ It is structured to support both **Wokwi simulation** (no physical hardware requ
 
 You can flash a pre-built firmware binary downloaded from GitHub Releases directly to an ESP32 board using `esptool`, without installing VS Code or PlatformIO.
 
-1. Go to the **Releases** section of this repository on GitHub, open the target release, and download `firmware.bin` from the release assets.
+1. Go to the **Releases** section of this repository on GitHub, open the target release, and download `esp32-ultrasonic-radar-v1.0.0.bin` from the release assets.
 
 2. Install `esptool` using Python/pip:
 
