@@ -14,16 +14,13 @@ constexpr uint8_t SCL_PIN    = 22;
 constexpr uint8_t BUZZER_PIN = 27; // Buzzer signal pin (other pin to GND)
 
 constexpr int BEEP_FREQ_HZ = 2200;
-
 constexpr uint16_t SCREEN_WIDTH  = 128;
 constexpr uint16_t SCREEN_HEIGHT = 64;
 constexpr uint8_t  OLED_ADDR     = 0x3C;
-
 constexpr int   RADAR_CX       = 64;
 constexpr int   RADAR_CY       = 61;
 constexpr int   RADAR_RADIUS   = 44;
 constexpr float MAX_RANGE_CM   = 150.0f;
-
 constexpr int   MAX_BLIPS      = 12;
 constexpr int   BLIP_MAX_TTL   = 8;
 constexpr float SAME_ANGLE_TOL = 8.0f;
