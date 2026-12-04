@@ -1,17 +1,11 @@
 // Core Arduino functions (pinMode, digitalWrite, pulseIn, tone, noTone, delay, Serial)
 #include <Arduino.h>
-// Two-wire I2C communication protocol used to talk to the OLED display
 #include <Wire.h>
-// Core graphics drawing functions (lines, circles, text)
 #include <Adafruit_GFX.h>
-// Driver library specifically for SSD1306 128x64 OLED screens
 #include <Adafruit_SSD1306.h>
-// PWM servo control library tailored for ESP32 hardware timers
 #include <ESP32Servo.h>
-// Math helpers (cos, sin, radians) for radar coordinates and blip trails
 #include <math.h>
 
-// ---------------- Pin & Hardware Configuration ----------------
 constexpr uint8_t SERVO_PIN  = 18;
 constexpr uint8_t TRIG_PIN   = 5;
 constexpr uint8_t ECHO_PIN   = 17;
@@ -25,13 +19,11 @@ constexpr uint16_t SCREEN_WIDTH  = 128;
 constexpr uint16_t SCREEN_HEIGHT = 64;
 constexpr uint8_t  OLED_ADDR     = 0x3C;
 
-// Radar geometry: centered below the top status bar
 constexpr int   RADAR_CX       = 64;
 constexpr int   RADAR_CY       = 61;
 constexpr int   RADAR_RADIUS   = 44;
 constexpr float MAX_RANGE_CM   = 150.0f;
 
-// Blip persistence trail settings
 constexpr int   MAX_BLIPS      = 12;
 constexpr int   BLIP_MAX_TTL   = 8;
 constexpr float SAME_ANGLE_TOL = 8.0f;
@@ -51,8 +43,6 @@ Servo radarServo;
 RadarBlip blips[MAX_BLIPS];
 int nextBlipSlot = 0;
 
-// ---------------- Helper Functions ----------------
-// Fires a 10 us pulse on TRIG and measures ECHO return pulse width
 float readDistanceCm() {
   digitalWrite(TRIG_PIN, LOW);
   delayMicroseconds(2);
@@ -67,14 +57,12 @@ float readDistanceCm() {
   return (durationUs * 0.0343f) / 2.0f;
 }
 
-// Plays a short beep on the buzzer when an obstacle is detected
 void beepObstacle() {
   tone(BUZZER_PIN, BEEP_FREQ_HZ, 45);
   delay(50);
   noTone(BUZZER_PIN);
 }
 
-// Converts radar angle (0..180 deg) and range into screen (x, y) coordinates
 void polarToScreen(int angleDeg, float distanceCm, int &outX, int &outY) {
   float rad = radians((float)angleDeg);
   float clampedDist = constrain(distanceCm, 1.0f, MAX_RANGE_CM);
@@ -85,7 +73,6 @@ void polarToScreen(int angleDeg, float distanceCm, int &outX, int &outY) {
   outY = RADAR_CY - (int)(sin(rad) * r);
 }
 
-// Ages lingering blips each scan step
 void decayBlips() {
   for (int i = 0; i < MAX_BLIPS; i++) {
     if (blips[i].active) {
@@ -97,7 +84,6 @@ void decayBlips() {
   }
 }
 
-// Stores a new blip or refreshes a nearby blip along the sweep
 void recordBlip(int angleDeg, float distanceCm) {
   int bx = 0;
   int by = 0;
@@ -123,7 +109,6 @@ void recordBlip(int angleDeg, float distanceCm) {
   nextBlipSlot = (nextBlipSlot + 1) % MAX_BLIPS;
 }
 
-// Draws persistent blips fading from ring+dot -> dot -> pixel
 void drawPersistentBlips() {
   for (int i = 0; i < MAX_BLIPS; i++) {
     if (!blips[i].active) {
@@ -141,7 +126,6 @@ void drawPersistentBlips() {
   }
 }
 
-// Draws minimal top-left degree count, top-right status, and radar sweep
 void drawRadarScreen(int angleDeg, bool obstacleDetected) {
   display.clearDisplay();
   display.setTextSize(1);
@@ -152,7 +136,6 @@ void drawRadarScreen(int angleDeg, bool obstacleDetected) {
   display.print(angleDeg);
   display.print((char)247);
 
-  // Top-right: CLEAR or OBSTACLE status
   const char *statusText = obstacleDetected ? "OBSTACLE" : "CLEAR";
   int16_t x1, y1;
   uint16_t w, h;
@@ -177,7 +160,6 @@ void drawRadarScreen(int angleDeg, bool obstacleDetected) {
   display.display();
 }
 
-// ---------------- Startup Setup ----------------
 void setup() {
   Serial.begin(115200);
   pinMode(TRIG_PIN, OUTPUT);
@@ -193,7 +175,6 @@ void setup() {
   radarServo.attach(SERVO_PIN, 500, 2400);
 }
 
-// Runs one sweep angle step, checks for obstacle, beeps if present, and updates OLED
 void scanStep(int angle) {
   radarServo.write(angle);
   delay(80);
@@ -216,7 +197,6 @@ void scanStep(int angle) {
   }
 }
 
-// ---------------- Main Loop ----------------
 void loop() {
   for (int angle = 15; angle <= 165; angle += 5) {
     scanStep(angle);
